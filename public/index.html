@@ -1,1 +1,63 @@
-
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prontuario"><title>Prontuario interventi</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef1f4;--card:#fff;--ink:#142233;--mute:#56677a;--line:#cfd7df;--level:#c8e015;--link:#0a58a8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a27;--card:#182738;--ink:#e8eef4;--mute:#9db0c4;--line:#2c4056;--link:#8cc6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+main,header div{max-width:640px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 10px;border-bottom:4px solid var(--level)}
+h1,h2{font-family:'Barlow Semi Condensed',system-ui,sans-serif;margin:0 0 8px}h1{font-size:26px}h2{font-size:20px}
+input{width:100%;font:inherit;font-size:19px;padding:14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+button{font:inherit;white-space:nowrap;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink)}
+button[aria-pressed=true]{background:var(--level);color:#142233;border-color:var(--level)}
+article{background:var(--card);border-radius:8px;padding:14px 16px;margin:12px 0}
+ol,ul{margin:0;padding-left:20px}li{margin:4px 0}small{color:var(--mute);display:block;margin-top:8px}a{color:var(--link);overflow-wrap:anywhere}
+main{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+</style></head><body>
+<header><div><h1>Prontuario interventi</h1>
+<input id="q" type="search" placeholder="Scrivi il problema, es. tasselli" autocomplete="off" aria-label="Cerca">
+<nav id="nav"></nav></div></header><main id="out" aria-live="polite"></main>
+<script>
+const G='https://www.assistentetecnologico.it/meetyou/197/';
+const L={g:['Linee guida informatica',G],k:['Kit software','https://mega.nz/file/Tc9DDIRD#ixJ8t4HWidlMTUZmhLC0G1uQQPvOlOGBigArRWqQiTQ'],
+hp:['HP Easy Start','https://support.hp.com/my-en/drivers/hp-easy-start/7376041'],ep:['Epson driver','https://www.epson.it/it_IT/support'],br:['Brother driver','https://www.brother.it/support/driver'],
+v1:['Video lezione 1','https://www.youtube.com/watch?v=KvdNcssbfhA'],v2:['Video lezione 2','https://www.youtube.com/watch?v=WaJAW_i5uO4']};
+const Q='Quiz Academy TV';
+// [categoria, titolo, parole chiave, passi, fonte, link, ordinati]
+const D=[
+['TV','Tasselli e fori','dimensioni tassello fisher duopower trapano punta preforo muro altezza',['Fisher DuoPower 8x65 mm','Preforo con punta da 6 mm (guida la seconda punta)','Allarga con la punta del diametro del tassello','Foro più alto: massimo 2 m da terra'],Q,[],0],
+['TV','Legno massello','parete legno vite',['Preforo da 2,5 mm','Avvita direttamente la staffa'],Q,[],1],
+['TV','Riconoscere la parete','tipo muro tufo cartongesso test tubi corrugati standard mattone cemento',['Chiedi al cliente','Bussa sulla superficie (test acustico)','Usa il rilevatore di tubi e corrugati, se ce l’hai','Il tufo si riconosce dopo il carotaggio','Standard: mattone pieno o forato, cemento armato, legno pieno'],Q,[],0],
+['TV','Parete non standard o diversa dalle note','cartongesso martina manleva richiesta cliente',['Fermati prima di forare','Scrivi a Martina in chat','Aspetta le sue indicazioni sulla fattibilità'],Q,[],1],
+['TV','Operazioni preliminari','inizio ordine manleva prima di andare mfi attrezzi utensili',['Porta utensili, un paio di MFI cartacei e la manleva','Inizia l’intervento','Verifica l’integrità del prodotto','Verifica compatibilità di staffa e parete'],Q,[],1],
+['TV','Staffa e VESA','compatibilità peso viti asola tilt inclinazione',['Controlla VESA (distanza fori sul retro TV) e peso','Viti in battuta sull’asola','Tilt indesiderato: serra le apposite viti a fine corsa'],Q,[],0],
+['TV','Staffa già installata','preesistente bulloni',['È indicata nelle note di assegnazione','Porta bulloneria di scorta','Se è compatibile, procedi','Annota nel MFI che era già installata'],Q,[],1],
+['TV','Posizione e maneggio TV','altezza occhi operatori pollici schermo pulire cavi card vision',['1/3 sopra la linea degli occhi, 2/3 sotto','Sopra 55 pollici: due operatori','Togli anelli, collane e bracciali','Pulisci con panno in microfibra','Card Vision/MW: una TV su staffa + dispositivi in 120 min'],Q,[],0],
+['Imprevisti','Problema, sinistro o schermo graffiato','danno rotto mfi martina',['Contatta Martina in chat','Segui le sue istruzioni anche per compilare il MFI'],Q,[],1],
+['Informatica','Primo avvio PC','windows notebook chiavetta kit office openoffice antivirus software',['Porta il kit su chiavetta USB','OpenOffice solo se il cliente non ha Microsoft Office/365','Antivirus aggiuntivo solo con licenza valida','Mai software craccati o senza licenza'],'Linee guida 17/03/2022',['k','g','v1','v2'],0],
+['Informatica','Disattivare la modalità S','s mode exe non installa store',['Serve un account Microsoft inserito','Windows 10: Start, Impostazioni, Aggiornamento e sicurezza, Attivazione','Windows 11: Impostazioni, Sistema, Attivazione','Vai allo Store, poi Ottieni'],'Linee guida (percorso Windows 11 aggiunto)',['g'],1],
+['Informatica','Download lento per gli aggiornamenti','banda update lento windows',['Stacca l’alimentatore','Windows 10: icona batteria, cursore tutto a sinistra','Windows 11: attiva Risparmia batteria'],'Linee guida',['g'],1],
+['Informatica','Webcam non funziona','fotocamera lenovo vantage antivirus',['Prova con l’app Fotocamera','Lenovo: controlla in Lenovo Vantage e mostra al cliente come riattivarla','Controlla se la blocca l’antivirus'],'Linee guida',['g'],1],
+['Informatica','PC nuovo con password sconosciuta','esposizione account bloccato negozio',['Senza password dal cliente, non fare nulla','Chiamate insieme il negozio','Se la danno: crea l’account del cliente e cancella quello del negozio','Altrimenti: terza opzione nel MFI, nota “impossibile accedere causa password sconosciuta”'],'Linee guida',['g'],1],
+['Informatica','Installare la stampante','cavo usb driver scanner wifi hp epson brother',['Porta un cavo stampante USB','Installa con il software del produttore','Stampa una pagina di prova e prova la scansione','Riprendi il cavo e mostra al cliente quale comprare'],'Linee guida',['hp','ep','br','g'],1],
+['Informatica','Password e account nuovi','credenziali dimenticata privacy',['Scrivi i dati di accesso in un posto sicuro per il cliente','Avvisa che non possiamo recuperarli per telefono'],'Linee guida',['g'],1],
+['Informatica','Backup dati','trasferimento disco pendrive nuovo pc',['Usa solo il disco o la pendrive del cliente','Guida il copia e incolla e fai partire il trasferimento','Non aspettare la fine: spiega come ritrovare i dati sul nuovo PC'],'Linee guida',['g'],1],
+['Informatica','Posta e Outlook','email backup client chrome scorciatoia',['Configura Outlook solo se il cliente ha i dati di accesso','Più semplice: webmail con scorciatoia Chrome sul desktop','Per il backup aiuta, ma non eseguirlo tu'],'Linee guida',['g'],0],
+['Organizzazione','Pagamenti','compenso ricevuta bonifico',['Controlla la ricevuta entro il 5','Firmala entro il 10','Bonifico entro fine mese'],Q,[],1]];
+const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const stop=new Set('il lo la le gli un una di del dei da in con su per che non come cosa si'.split(' '));
+let cat='Tutto';
+function render(){
+ const w=n(q.value).split(/\W+/).filter(x=>x.length>1&&!stop.has(x)).map(x=>x.length>4?x.slice(0,-1):x);
+ const r=D.filter(d=>cat=='Tutto'||d[0]==cat).map(d=>{const t=n(d[1]+' '+d[2]),b=n(d[3].join(' '));
+  return{d,s:w.reduce((s,x)=>s+(t.includes(x)?3:b.includes(x)?1:0),0)}}).filter(x=>!w.length||x.s).sort((a,b)=>b.s-a.s);
+ out.innerHTML=r.map(({d})=>{const tag=d[6]?'ol':'ul';return`<article><h2>${d[1]}</h2><${tag}>${d[3].map(x=>'<li>'+x+'</li>').join('')}</${tag}><small>Fonte: ${d[4]}</small>${d[5].map(k=>`<div><a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]}</a></div>`).join('')}</article>`}).join('')||'<article>Nessun risultato. Prova con una parola sola (es. staffa, stampante, password) oppure chiedi a Martina.</article>';
+}
+['Tutto','TV','Informatica','Imprevisti','Organizzazione'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c==cat);
+ b.onclick=()=>{cat=c;[...nav.children].forEach(x=>x.setAttribute('aria-pressed',x==b));render()};nav.append(b)});
+q.oninput=render;render();
+</script></body></html>
